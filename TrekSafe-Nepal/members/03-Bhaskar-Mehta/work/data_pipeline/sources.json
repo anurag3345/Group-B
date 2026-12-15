@@ -1,0 +1,183 @@
+[
+ {
+  "id": "wv_annapurna_circuit",
+  "type": "wikipedia",
+  "project": "wikivoyage",
+  "title": "Annapurna Circuit",
+  "trek": "Annapurna",
+  "topic": "route",
+  "source_name": "Wikivoyage"
+ },
+ {
+  "id": "wv_langtang",
+  "type": "wikipedia",
+  "project": "wikivoyage",
+  "title": "Langtang",
+  "trek": "Langtang",
+  "topic": "route",
+  "source_name": "Wikivoyage"
+ },
+ {
+  "id": "wv_trekking_nepal",
+  "type": "wikipedia",
+  "project": "wikivoyage",
+  "title": "Trekking in Nepal",
+  "trek": "General",
+  "topic": "route",
+  "source_name": "Wikivoyage"
+ },
+ {
+  "id": "wp_poon_hill",
+  "type": "wikipedia",
+  "project": "wikipedia",
+  "title": "Poon Hill",
+  "trek": "Poon Hill",
+  "topic": "route",
+  "source_name": "Wikipedia"
+ },
+ {
+  "id": "wp_mardi_himal",
+  "type": "wikipedia",
+  "project": "wikipedia",
+  "title": "Mardi Himal",
+  "trek": "Mardi Himal",
+  "topic": "route",
+  "source_name": "Wikipedia"
+ },
+ {
+  "id": "wp_langtang_np",
+  "type": "wikipedia",
+  "project": "wikipedia",
+  "title": "Langtang National Park",
+  "trek": "Langtang",
+  "topic": "permits",
+  "source_name": "Wikipedia"
+ },
+ {
+  "id": "wp_annapurna_ca",
+  "type": "wikipedia",
+  "project": "wikipedia",
+  "title": "Annapurna Conservation Area",
+  "trek": "Annapurna",
+  "topic": "permits",
+  "source_name": "Wikipedia"
+ },
+ {
+  "id": "wp_sagarmatha_np",
+  "type": "wikipedia",
+  "project": "wikipedia",
+  "title": "Sagarmatha National Park",
+  "trek": "Everest Base Camp",
+  "topic": "permits",
+  "source_name": "Wikipedia"
+ },
+ {
+  "id": "wp_ams",
+  "type": "wikipedia",
+  "project": "wikipedia",
+  "title": "Altitude sickness",
+  "trek": "General",
+  "topic": "altitude_safety",
+  "source_name": "Wikipedia"
+ },
+ {
+  "id": "wms_ams_2019",
+  "type": "manual",
+  "file": "wms_acute_altitude_illness_2019.pdf",
+  "title": "WMS Clinical Practice Guidelines: Acute Altitude Illness (2019 update)",
+  "url": "https://journals.sagepub.com/doi/10.1016/j.wem.2019.04.006",
+  "trek": "General",
+  "topic": "altitude_safety",
+  "source_name": "Wilderness Medical Society (Luks et al., 2019)"
+ },
+ {
+  "id": "wp_everest_base_camp",
+  "type": "wikipedia",
+  "project": "wikipedia",
+  "title": "Everest Base Camp",
+  "trek": "Everest Base Camp",
+  "topic": "route",
+  "source_name": "Wikipedia"
+ },
+ {
+  "id": "web_abc_cost",
+  "type": "web",
+  "url": "https://www.nepalhiking.com/annapurna-base-camp-trek-cost/",
+  "title": "Annapurna Base Camp Trek Cost 2026",
+  "trek": "Annapurna",
+  "topic": "costs",
+  "source_name": "Nepal Hiking"
+ },
+ {
+  "id": "web_acap_permits_shikhar",
+  "type": "web",
+  "url": "https://shikharadventure.com/blog/annapurna-trek-permits",
+  "title": "Annapurna Trek Permits 2027 (ACAP and TIMS)",
+  "trek": "Annapurna",
+  "topic": "permits",
+  "source_name": "Shikhar Adventure"
+ },
+ {
+  "id": "web_abc_permits_greenvalley",
+  "type": "web",
+  "url": "https://www.greenvalleynepaltreks.com/travel-guides/abc-trek-permits-cost",
+  "title": "Annapurna Base Camp Trek Permits Cost 2026",
+  "trek": "Annapurna",
+  "topic": "permits",
+  "source_name": "Green Valley Nepal Treks"
+ },
+ {
+  "id": "web_seasons_iyp",
+  "type": "web",
+  "url": "https://www.inyourpocket.com/nepal/articles/best-time-to-trek-in-nepal",
+  "title": "Best Time to Trek in Nepal",
+  "trek": "General",
+  "topic": "seasons",
+  "source_name": "In Your Pocket"
+ },
+ {
+  "id": "web_seasons_lp",
+  "type": "web",
+  "url": "https://www.lonelyplanet.com/articles/best-time-to-visit-nepal",
+  "title": "The Best Time to Visit Nepal",
+  "trek": "General",
+  "topic": "seasons",
+  "source_name": "Lonely Planet"
+ },
+ {
+  "id": "web_pack_bookatrek",
+  "type": "web",
+  "url": "https://bookatrekking.com/en/blog/the-ultimate-nepal-trekking-packing-list/",
+  "title": "Nepal Trekking Packing List: What to Bring for a Tea-House Trek",
+  "trek": "General",
+  "topic": "packing",
+  "source_name": "Book a Trekking"
+ },
+ {
+  "id": "web_pack_intrepid",
+  "type": "web",
+  "url": "https://www.intrepidtravel.com/adventures/packing-guide-for-trekking-in-nepal/",
+  "title": "What to pack for a trekking trip to Nepal",
+  "trek": "General",
+  "topic": "packing",
+  "source_name": "Intrepid Travel"
+ },
+ {
+  "id": "web_pack_ebc_rei",
+  "type": "web",
+  "url": "https://www.rei.com/blog/hike/everest-base-camp-trekking-gear-list",
+  "title": "Everest Base Camp Trekking Gear List",
+  "trek": "Everest Base Camp",
+  "topic": "packing",
+  "source_name": "REI"
+ },
+ {
+  "id": "web_pack_ebc_nh",
+  "type": "web",
+  "url": "https://www.nepalhiking.com/everest-base-camp-trek-packing-list/",
+  "title": "Everest Base Camp Trek Packing List",
+  "trek": "Everest Base Camp",
+  "topic": "packing",
+  "source_name": "Nepal Hiking"
+ }
+]
