@@ -1,0 +1,7 @@
+**/.env
+**/venv/
+**/node_modules/
+**/dist/
+**/treksafe.db
+**/__pycache__/
+**/.pytest_cache/
