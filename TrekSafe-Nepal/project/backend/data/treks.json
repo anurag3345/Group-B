@@ -1,0 +1,32 @@
+[
+  {
+    "id": "poon-hill", "name": "Poon Hill", "level": "Beginner", "region": "Annapurna", "high_point": 3210, "per_day": 4500, "permits": 5000,
+    "site": "https://ntb.gov.np", "blurb": "Short Annapurna sunrise trek with Himalayan panoramas over rhododendron forest.",
+    "stops": [["Tikhedhunga", 1540], ["Ghorepani", 2860], ["Tadapani", 2630], ["Ghandruk", 1940]],
+    "back": []
+  },
+  {
+    "id": "mardi-himal", "name": "Mardi Himal", "level": "Moderate", "region": "Annapurna", "high_point": 4500, "per_day": 4800, "permits": 5000,
+    "site": "https://ntb.gov.np", "blurb": "Quiet ridge route with close views of Machapuchare.",
+    "stops": [["Pothana", 1890], ["Forest Camp", 2550], ["Low Camp", 3050], ["High Camp", 3580], ["High Camp", 3580]],
+    "back": [["Low Camp", 3050]]
+  },
+  {
+    "id": "langtang", "name": "Langtang Valley", "level": "Moderate", "region": "Langtang", "high_point": 3870, "per_day": 4500, "permits": 5000,
+    "site": "https://ntb.gov.np", "blurb": "Valley trek close to Kathmandu with Tamang culture and glacier views.",
+    "stops": [["Syabrubesi", 1550], ["Lama Hotel", 2470], ["Langtang", 3430], ["Kyanjin Gompa", 3870], ["Kyanjin Gompa", 3870]],
+    "back": [["Lama Hotel", 2470], ["Syabrubesi", 1550]]
+  },
+  {
+    "id": "abc", "name": "Annapurna Base Camp", "level": "Moderate", "region": "Annapurna", "high_point": 4130, "per_day": 5000, "permits": 5000,
+    "site": "https://ntb.gov.np", "blurb": "Classic amphitheatre of peaks ringed around Annapurna Sanctuary.",
+    "stops": [["Chhomrong", 2170], ["Dovan", 2600], ["Deurali", 3200], ["Machapuchare BC", 3700], ["Annapurna BC", 4130]],
+    "back": [["Dovan", 2600], ["Chhomrong", 2170]]
+  },
+  {
+    "id": "ebc", "name": "Everest Base Camp", "level": "High Altitude", "region": "Khumbu", "high_point": 5364, "per_day": 6500, "permits": 5000,
+    "site": "https://ntb.gov.np", "blurb": "Iconic Khumbu route to the foot of Everest; needs careful acclimatization.",
+    "stops": [["Phakding", 2610], ["Namche", 3440], ["Namche", 3440], ["Tengboche", 3860], ["Dingboche", 4410], ["Lobuche", 4940], ["Gorak Shep", 5164]],
+    "back": [["Dingboche", 4410], ["Namche", 3440], ["Lukla", 2860]]
+  }
+]

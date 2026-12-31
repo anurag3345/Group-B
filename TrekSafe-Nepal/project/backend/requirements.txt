@@ -1,8 +1,6 @@
-fastapi
+# Local install: everything the app needs, plus the offline embedding model.
+# The hosted version uses ../requirements.txt, which leaves out chromadb and sentence-transformers.
+-r ../requirements.txt
 uvicorn
-requests
 chromadb
 sentence-transformers
-pytest
-httpx
-reportlab

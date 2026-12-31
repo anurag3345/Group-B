@@ -16,11 +16,11 @@ TrekSafe Nepal helps first-time trekkers plan five popular Nepal treks in their 
 | **Hybrid AI chat** | Friendly conversation for greetings and general questions. Trek questions are answered from retrieved documents, with source links. Off-topic questions get a polite redirect. |
 | **RAG search** | Finds the most relevant passages with multilingual embeddings, so a question in Japanese can match English documents. |
 | **Altitude safety check** | Flags any day above 3,000 m where the sleeping altitude rises more than 500 m (WMS guideline), with an altitude profile chart. |
-| **Itinerary generator** | Plan by trek, days, budget and fitness. Gives a cost estimate and warnings (over budget, beginner on a high-altitude trek). |
+| **Itinerary generator** | Plan by trek, days, budget, season and fitness, there and back within the days given. Gives a cost estimate, rest nights and warnings. The link can be shared. |
 | **PDF itinerary** | Day-by-day plan, AMS warnings and packing list. |
 | **Packing list** | Built from the trek and the season. |
 | **5 languages** | Whole interface and chat answers in English, Nepali, Japanese, Chinese and Korean. |
-| **Feedback form** | Star rating and comment, saved to the database. |
+| **Feedback form** | Star rating and comment, saved to the database when run on your own computer. |
 
 **Treks covered:** Poon Hill, Mardi Himal, Langtang Valley, Annapurna Base Camp, Everest Base Camp.
 
@@ -32,7 +32,7 @@ TrekSafe Nepal helps first-time trekkers plan five popular Nepal treks in their 
 User question
    |
    v
-Retriever (multilingual-e5-small embeddings + ChromaDB)
+Retriever (multilingual-e5-small + ChromaDB locally, Gemini embeddings when hosted)
    |  top 4 passages (trek-aware re-ranking; verified files ranked first)
    v
 Gemini (Flash) with system prompt + last 6 messages + passages
@@ -42,9 +42,9 @@ Gemini (Flash) with system prompt + last 6 messages + passages
    +--> unrelated topic              -> polite redirect to trekking
 ```
 
-- **No API key or Gemini unavailable:** the app still answers greetings and returns the most relevant document sentences (English). The chat header shows the exact reason Gemini is offline.
+- **No API key or Gemini unavailable:** the app still answers greetings and returns the most relevant document sentences (English). `/api/status` shows the reason Gemini is offline.
 - **Model overloaded:** the backend automatically tries the next Gemini Flash model.
-- **Trek facts** (stops, altitudes, costs) live in a SQLite database. **Documents** are loaded from `backend/data` at startup and searched in memory.
+- **Trek facts** (stops, altitudes, costs) live in `backend/data/treks.json`, read by both the API and the website. SQLite stores questions, plans and feedback. **Documents** are loaded from `backend/data` at startup and searched in memory.
 
 ---
 
@@ -53,7 +53,8 @@ Gemini (Flash) with system prompt + last 6 messages + passages
 - **Backend:** Python, FastAPI, SQLite, ChromaDB, sentence-transformers (`intfloat/multilingual-e5-small`), ReportLab (PDF), pytest
 - **AI:** Google Gemini Flash (via the Gemini API)
 - **Frontend:** React 18, Vite, Tailwind CSS v4
-- **Photos:** local files first, then Wikimedia Commons (live), then Flickr, then a painted fallback
+- **Photos:** openly licensed files stored in the project, credited on the Sources page
+- **Hosting:** ready for Vercel (static site plus one Python function)
 
 ---
 
@@ -74,11 +75,11 @@ Group-B/
         data_pipeline/        data collection and cleaning scripts
         eval/                 retrieval test questions and runner
         test_app.py           automated tests
-        requirements.txt
+        requirements.txt      (requirements-dev.txt adds the test tools)
         .env.example
       frontend/
         src/                  React pages, translations, styles
-        public/photos/        optional trek photos
+        public/photos/        trek photos
       docs/                   user guide, dataset review, source list
     members/                  one folder per member (work, report, screenshots)
 ```
@@ -137,6 +138,7 @@ Open http://localhost:5173.
 
 ```bash
 cd TrekSafe-Nepal/project/backend
+pip install -r requirements-dev.txt
 python -m pytest -q
 python eval/run_eval.py
 ```
@@ -145,11 +147,19 @@ python eval/run_eval.py
 
 ## Using the app
 
-The site has five full-screen pages: **Home**, **Popular Treks**, **Safety Tools**, **AI Planner**, **Traveler Stories**. Use the top menu, the Back/Next links, or the left/right arrow keys.
+The site has five pages: **Home**, **Treks**, **Safety tools**, **Planner** and **Sources**.
 
-1. On **Home**, choose a trek, days, budget and fitness, then press *Generate Plan*.
-2. On **AI Planner**, ask questions in the chat, check the altitude profile, read the cost estimate, open the packing list and download the PDF.
-3. Switch language any time from the header.
+1. On **Home**, choose a trek, days, budget, season and fitness, then press *Generate plan*.
+2. In the **Planner**, check the altitude profile and the cost, ask the guide questions, copy the link or download the PDF.
+3. Use **Safety tools** for the overnight altitude check, what to do if you feel unwell, and permits by trek. The packing list is in the **Planner**.
+4. **Sources** lists every document the guide answers from, with the feedback form.
+5. Switch language any time from the header.
+
+---
+
+## Deploying to Vercel
+
+Import the repository, set **Root Directory** to the folder that contains `vercel.json`, and add `GEMINI_API_KEY` and `GEMINI_MODEL` as environment variables. The app's own README lists what behaves differently when hosted.
 
 ---
 
@@ -163,11 +173,12 @@ The site has five full-screen pages: **Home**, **Popular Treks**, **Safety Tools
 | POST | `/api/itinerary` | Cost estimate and day plan (saved to database) |
 | GET | `/api/altitude/{trek}` | Day-by-day altitude check |
 | GET | `/api/packing/{trek}?season=` | Packing list |
-| GET | `/api/plans/{id}/pdf` | PDF itinerary |
+| GET | `/api/itinerary.pdf?trek=&days=&budget=&season=&fitness=` | PDF itinerary |
+| GET | `/api/sources` | The source documents |
 | POST | `/api/feedback` | Save a rating |
-| GET | `/api/history` | Recent chat history |
+| GET | `/api/history` | Recent chat history (own computer only) |
 
-Interactive docs: http://localhost:8000/docs
+Interactive docs: http://localhost:8000/api/docs
 
 ---
 
@@ -187,7 +198,7 @@ Interactive docs: http://localhost:8000/docs
 - Camp altitudes differ by 100 to 400 m between sources (for example Mardi Himal), so altitudes are approximate.
 - Nepali answers are expected to be the weakest of the five languages. Translations should be checked by fluent speakers.
 - The PDF is English only.
-- Only 5 treks are included. Adding a trek needs its stops and sleeping altitudes in `backend/core.py`, a photo, and a frontend entry.
+- Only 5 treks are included. The app's own README explains how to add one.
 
 ---
 
@@ -215,7 +226,7 @@ Everyone writes their own section of the final report in their `members/<name>/r
 
 ## Photos and credits
 
-Trek photos are loaded from Wikimedia Commons (Creative Commons licences) and Flickr when no local photo is present. Check the licence of any photo you keep, and credit the photographer. To use your own, add `hero.jpg`, `poon-hill.jpg`, `mardi-himal.jpg`, `langtang.jpg`, `abc.jpg` and `ebc.jpg` to `project/frontend/public/photos/`.
+The photos come from Wikimedia Commons under open licences. Photographers and licences are listed in `project/frontend/src/photos.json` and credited on the Sources page. To use your own, follow `project/frontend/public/photos/README.txt`.
 
 ---
 

@@ -1,0 +1,142 @@
+@theme static {
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5625rem;
+  --text-2xl: 1.953rem;
+  --text-3xl: 2.441rem;
+  --text-display-s: clamp(2rem, 2.6vw + 0.75rem, 3rem);
+  --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(1.75rem, 1.8vw + 0.9rem, 2.625rem);
+  --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem);
+  --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --color-error: oklch(49% 0.15 27);
+  --color-success: oklch(50% 0.12 150);
+  --color-paper: oklch(99% 0.002 250);
+  --color-paper-2: oklch(96.6% 0.005 250);
+  --color-paper-3: oklch(92.5% 0.009 250);
+  --color-ink: oklch(28% 0.03 255);
+  --color-ink-2: oklch(39% 0.028 255);
+  --color-muted: oklch(50% 0.024 255);
+  --color-rule: oklch(90% 0.008 250);
+  --color-rule-2: oklch(84% 0.012 250);
+  --color-accent: oklch(45% 0.09 252);
+  --color-accent-ink: oklch(98.5% 0.004 250);
+  --color-focus: oklch(45% 0.09 252);
+  --color-accent-2: oklch(39% 0.09 252);
+  --color-brand: oklch(43% 0.085 252);
+  --color-band: oklch(99% 0.002 250);
+  --color-field: oklch(95% 0.009 250);
+  --color-field-2: oklch(91% 0.012 250);
+  --color-field-rule: oklch(86% 0.012 250);
+  --color-on-field: oklch(28% 0.03 255);
+  --color-on-field-2: oklch(43% 0.026 255);
+  --color-line-on-field: oklch(43% 0.085 252);
+  --color-watch: oklch(49% 0.14 28);
+  --color-accent-soft: oklch(92.5% 0.026 250);
+  --color-sun: oklch(63% 0.14 55);
+  --color-sky: oklch(90% 0.034 240);
+  --color-sky-dawn: oklch(73% 0.045 250);
+  --color-safe-bg: oklch(94.5% 0.034 145);
+  --color-safe: oklch(41% 0.09 148);
+  --color-rest-bg: oklch(96% 0.038 92);
+  --color-rest: oklch(46% 0.085 80);
+  --color-descend-bg: oklch(94.5% 0.036 62);
+  --color-descend: oklch(46% 0.11 48);
+  --color-urgent-bg: oklch(94.5% 0.026 25);
+  --color-veil: oklch(25% 0.045 258);
+  --color-watch-on-field: oklch(49% 0.14 28);
+  --color-watch-bg: oklch(95.5% 0.018 25);
+  --font-display: "Overpass Variable", "Noto Sans", "Nirmala UI", "Kohinoor Devanagari", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-body: var(--font-display);
+  --radius-card: 6px;
+  --radius-panel: 12px;
+  --radius-pill: 999px;
+  --shadow-card: none;
+  --tracking-display: -0.025em;
+}
+:root {
+  --display-weight: 700;
+  --nav-height: 72px;
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+  --container: 1440px;
+  --gutter: 64px;
+  --gap-columns: 32px;
+  --section-gap-s: 96px;
+  --section-gap: 120px;
+  --section-gap-l: 144px;
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+  --rule-hair: 1px;
+}
+
+/* Dark theme: the same mountain blue in the evening: slate, never black. */
+:root { color-scheme: light; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: oklch(27% 0.02 256);
+  --color-paper-2: oklch(30.5% 0.022 256);
+  --color-paper-3: oklch(35.5% 0.024 256);
+  --color-ink: oklch(93.5% 0.008 250);
+  --color-ink-2: oklch(85% 0.012 250);
+  --color-muted: oklch(75% 0.016 250);
+  --color-rule: oklch(39% 0.022 256);
+  --color-rule-2: oklch(46% 0.024 256);
+  --color-brand: oklch(82% 0.06 245);
+  --color-band: oklch(27% 0.02 256);
+  --color-field: oklch(23.5% 0.02 256);
+  --color-field-2: oklch(32% 0.022 256);
+  --color-field-rule: oklch(39% 0.022 256);
+  --color-focus: oklch(82% 0.06 245);
+  --color-watch: oklch(80% 0.095 30);
+  --color-watch-bg: oklch(33.5% 0.045 28);
+  --color-error: oklch(80% 0.095 30);
+  --color-success: oklch(80% 0.13 150);
+  --color-accent: oklch(77% 0.075 245);
+  --color-accent-ink: oklch(22% 0.03 255);
+  --color-accent-2: oklch(83% 0.06 245);
+  --color-on-field: oklch(93.5% 0.008 250);
+  --color-on-field-2: oklch(79% 0.014 250);
+  --color-line-on-field: oklch(82% 0.06 245);
+  --color-watch-on-field: oklch(80% 0.095 30);
+  --color-accent-soft: oklch(35% 0.04 250);
+  --color-sun: oklch(80% 0.12 70);
+  --color-safe-bg: oklch(34% 0.034 150);
+  --color-safe: oklch(83% 0.09 148);
+  --color-rest-bg: oklch(36% 0.04 90);
+  --color-rest: oklch(85% 0.08 90);
+  --color-descend-bg: oklch(35.5% 0.05 58);
+  --color-descend: oklch(83% 0.09 62);
+  --color-urgent-bg: oklch(34% 0.04 25);
+  --color-veil: oklch(25% 0.045 258);
+}
+@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; } }
+@media (max-width: 40rem) { :root { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; } }
+
+/* Each script gets a face that has its own glyph shapes: Chinese and Japanese share code points but not drawings. */
+:root:lang(ja) { --font-display: "Overpass Variable", "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", system-ui, sans-serif; --tracking-display: 0; }
+:root:lang(zh) { --font-display: "Overpass Variable", "PingFang SC", "Microsoft YaHei UI", "Noto Sans SC", system-ui, sans-serif; --tracking-display: 0; }
+:root:lang(ko) { --font-display: "Overpass Variable", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif; --tracking-display: 0; }
+:root:lang(ne) { --tracking-display: 0; }

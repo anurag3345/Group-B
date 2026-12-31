@@ -1,4 +1,7 @@
-Put one photo per trek here, named exactly:
-poon-hill.jpg  mardi-himal.jpg  langtang.jpg  abc.jpg  ebc.jpg   (about 800x500, landscape)
-Free sources: unsplash.com, pexels.com, or Wikimedia Commons (check each licence and credit the author).
-If a file is missing, the card shows its gradient instead.
+Each photo is saved twice, as WebP: <name>-1920.webp and <name>-960.webp (the number is the width).
+The home page photo also has hero-2880.webp for sharp, large screens.
+Names: hero, poon-hill, mardi-himal, langtang, abc, ebc
+
+To replace one, save both sizes under the same names, then update its entry in frontend/src/photos.json
+(photographer, licence, link, width and height). The photo credits on the Sources page come from that file.
+Only use photos whose licence allows it, such as Wikimedia Commons, Unsplash or Pexels, or your own.

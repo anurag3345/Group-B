@@ -1,0 +1,50 @@
+{
+  "hero": {
+    "title": "Kyanjin Gumba.jpg",
+    "by": "Yash Bhattarai",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kyanjin_Gumba.jpg",
+    "width": 1920,
+    "height": 1440
+  },
+  "poon-hill": {
+    "title": "Annapurna South as seen from Poonhill.jpg",
+    "by": "Santosh R. Pathak",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Annapurna_South_as_seen_from_Poonhill.jpg",
+    "width": 1920,
+    "height": 1280
+  },
+  "mardi-himal": {
+    "title": "Annapurna Range as Seen during Mardi Himal Trek.jpg",
+    "by": "Kuber Rana Magar",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Annapurna_Range_as_Seen_during_Mardi_Himal_Trek.jpg",
+    "width": 1920,
+    "height": 1280
+  },
+  "langtang": {
+    "title": "Kyanjin Gompa, Langtang.jpg",
+    "by": "Bcd4e6",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kyanjin_Gompa,_Langtang.jpg",
+    "width": 1920,
+    "height": 1440
+  },
+  "abc": {
+    "title": "ABC - South face of Annapurna I from Annapurna Base Camp, Nepal, 2016.jpg",
+    "by": "Josep M. Gracia",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:ABC_-_South_face_of_Annapurna_I_from_Annapurna_Base_Camp,_Nepal,_2016.jpg",
+    "width": 1920,
+    "height": 1275
+  },
+  "ebc": {
+    "title": "A beautiful glimpses of trekking in Everest Region.jpg",
+    "by": "Paryataksarathi ( Sneha)",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:A_beautiful_glimpses_of_trekking_in_Everest_Region.jpg",
+    "width": 1920,
+    "height": 1281
+  }
+}
