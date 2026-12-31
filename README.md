@@ -20,7 +20,7 @@ TrekSafe Nepal helps first-time trekkers plan five popular Nepal treks in their 
 | **PDF itinerary** | Day-by-day plan, AMS warnings and packing list. |
 | **Packing list** | Built from the trek and the season. |
 | **5 languages** | Whole interface and chat answers in English, Nepali, Japanese, Chinese and Korean. |
-| **Feedback form** | Star rating and comment, saved to the database when run on your own computer. |
+| **Feedback form** | Star rating and comment, saved in SQLite on your own computer and in Postgres (Neon) online. |
 
 **Treks covered:** Poon Hill, Mardi Himal, Langtang Valley, Annapurna Base Camp, Everest Base Camp.
 

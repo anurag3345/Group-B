@@ -117,9 +117,12 @@ def sources():
 
 @app.post("/api/feedback", dependencies=[limit(5)])
 def feedback(f: Feedback):
-    # Hosted storage is wiped between instances, so the log line is the copy the team can read.
-    if db.HOSTED: print("FEEDBACK", json.dumps(f.model_dump(), ensure_ascii=False), flush=True)
-    return {"id": db.log("feedback", rating=f.rating, comment=f.comment)}
+    # Without an online database, hosted storage is wiped between instances: the log line is then the only copy.
+    if db.HOSTED and not db.online(): print("FEEDBACK", json.dumps(f.model_dump(), ensure_ascii=False), flush=True)
+    try: return {"id": db.save_feedback(f.rating, f.comment)}
+    except Exception as e:
+        print("FEEDBACK NOT SAVED:", type(e).__name__, flush=True)
+        raise HTTPException(500, "Feedback could not be saved. Try again.")
 
 
 @app.get("/api/history")
@@ -136,4 +139,4 @@ _status = {"at": 0.0, "value": None}
 def status():
     if time.time() - _status["at"] > 300 or not _status["value"]["ai"]:
         _status.update(at=time.time(), value=core.gemini_status())
-    return dict(_status["value"], chunks=len(R.chunks), retriever=R.mode)
+    return dict(_status["value"], chunks=len(R.chunks), retriever=R.mode, feedback_kept=bool(db.online()) or not db.HOSTED)

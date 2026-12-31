@@ -6,6 +6,7 @@ import tempfile
 
 os.environ["TREKSAFE_DB"] = os.path.join(tempfile.mkdtemp(), "test.db")
 os.environ["TREKSAFE_RETRIEVER"] = "keyword"
+os.environ["DATABASE_URL"] = ""  # never the real online database
 
 import pytest
 import requests
@@ -164,3 +165,17 @@ def test_answer_that_names_a_document_keeps_its_link(monkeypatch):
     assert used and not error and "NOSRC" not in text
     monkeypatch.setattr(core, "gemini", lambda *a, **k: "Hello! Which trek? [[NOSRC]]")
     assert core.reply("hi", "en", hits)[1] is False
+
+
+def test_feedback_that_cannot_be_saved_is_not_confirmed(web, monkeypatch):
+    def down(*a): raise OSError("password=secret")
+    monkeypatch.setattr(db, "save_feedback", down)
+    r = web.post("/api/feedback", json={"rating": 5})
+    assert r.status_code == 500 and "secret" not in r.text
+
+
+def test_status_says_whether_feedback_is_kept(web, monkeypatch):
+    monkeypatch.setattr(db, "HOSTED", True)
+    assert web.get("/api/status").json()["feedback_kept"] is False
+    monkeypatch.setenv("DATABASE_URL", "postgres://x")
+    assert web.get("/api/status").json()["feedback_kept"] is True

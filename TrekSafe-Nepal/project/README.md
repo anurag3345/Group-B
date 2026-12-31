@@ -52,7 +52,7 @@ Interactive docs: http://localhost:8000/api/docs
 
 What differs from your own computer:
 - The local embedding model is too large to host, so questions are matched with Gemini embeddings against `backend/data/vectors.json`. If Gemini is unavailable, a keyword search takes over.
-- Vercel has no permanent disk. Questions and plans are not stored, `/api/history` is off, and feedback is only kept in the function logs as `FEEDBACK {...}` lines. Connect a hosted database to keep it.
+- Vercel has no permanent disk. Questions and plans are not stored and `/api/history` is off. Feedback is kept in Postgres once a database is connected: in Vercel open **Storage**, create a **Neon** database, connect it to the project (this adds `DATABASE_URL`) and redeploy. `/api/status` then shows `"feedback_kept": true`, and the ratings are in the `feedback` table. Without it, feedback is only in the function logs as `FEEDBACK {...}` lines.
 - The per-visitor limits are counted separately on each server instance, so they are approximate.
 
 ## Change the data

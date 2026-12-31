@@ -1,4 +1,5 @@
-"""SQLite storage. On Vercel only /tmp is writable and it is wiped between instances, so treat it as scratch there."""
+"""SQLite storage. On Vercel only /tmp is writable and it is wiped between instances, so treat it as scratch there.
+Feedback is the one thing worth keeping online: when DATABASE_URL is set (Neon does this) it goes to Postgres instead."""
 import json
 import os
 import sqlite3
@@ -41,6 +42,21 @@ def log(table, **kw):
     c.commit()
     c.close()
     return cur.lastrowid
+
+
+def online():
+    """The hosted Postgres address, if one is connected. Read each time, so tests and new settings apply."""
+    return os.getenv("DATABASE_URL", "")
+
+
+def save_feedback(rating, comment):
+    """Returns the row id. Raises if the online database does not answer, so a visitor is never thanked for a lost rating."""
+    if not online(): return log("feedback", rating=rating, comment=comment)
+    import psycopg  # only the hosted version installs and needs it
+    # Neon's pooled address does not keep prepared statements. Postgres text cannot hold a NUL character.
+    with psycopg.connect(online(), connect_timeout=10, prepare_threshold=None, client_encoding="utf8") as c:
+        c.execute("create table if not exists feedback(id bigint generated always as identity primary key, ts timestamptz not null default now(), rating int not null, comment text not null)")
+        return c.execute("insert into feedback(rating, comment) values(%s, %s) returning id", (rating, comment.replace("\0", ""))).fetchone()[0]
 
 
 def recent(n=20):
